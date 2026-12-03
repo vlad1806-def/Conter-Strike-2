@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 — Всё о Counter-Strike 2</title>
+<meta name="description" content="Фанатский лендинг про Counter-Strike 2: режимы, карты, советы, системные требования.">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #141822;
+    --accent: #f2a900;
+    --accent2: #ff6b35;
+    --text: #e8eaf0;
+    --muted: #9aa3b5;
+    --card: #1a1f2b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,20,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #222839;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .logo {
+    font-weight: 800; font-size: 1.3rem; letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .logo span { color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a.nav-link { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  nav a.nav-link:hover { color: var(--accent); text-decoration: none; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(242,169,0,.18), transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,107,53,.12), transparent 50%),
+      linear-gradient(160deg, #0d0f14 0%, #161b28 60%, #0d0f14 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,.03) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,.03) 39px 40px);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .hero-content { position: relative; padding: 40px 20px; max-width: 800px; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { margin: 18px auto 30px; color: var(--muted); font-size: 1.15rem; max-width: 560px; }
+  .btn {
+    display: inline-block; margin: 6px;
+    padding: 14px 34px; border-radius: 8px;
+    font-weight: 700; letter-spacing: .5px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #14181f; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(242,169,0,.35); text-decoration: none; }
+  .btn-ghost { border: 2px solid var(--muted); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* SECTIONS */
+  section { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+  .tagline {
+    display: inline-block; color: var(--accent); font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; font-size: .8rem;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 14px; }
+  .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+
+  /* CARDS */
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid #262d3d;
+    border-radius: 14px;
+    padding: 26px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* MODES */
+  .modes-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+  /* MAPS */
+  .map-list { display: grid; gap: 14px; }
+  .map-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border: 1px solid #262d3d;
+    border-radius: 10px; padding: 16px 22px;
+  }
+  .map-item b { font-size: 1.05rem; }
+  .badge {
+    background: rgba(242,169,0,.15); color: var(--accent);
+    padding: 4px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+  }
+
+  /* TIPS */
+  .tips ol { padding-left: 22px; display: grid; gap: 12px; max-width: 720px; }
+  .tips li::marker { color: var(--accent); font-weight: 700; }
+
+  /* SPECS */
+  .specs { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .spec-card { background: var(--card); border: 1px solid #262d3d; border-radius: 14px; padding: 26px; }
+  .spec-card h3 { color: var(--accent); margin-bottom: 14px; }
+  .spec-card li { color: var(--muted); margin: 8px 0 8px 18px; font-size: .95rem; }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(242,169,0,.12), rgba(255,107,53,.08));
+    border: 1px solid #3a3418;
+    border-radius: 18px;
+    padding: 60px 24px;
+  }
+
+  footer { border-top: 1px solid #222839; padding: 30px 20px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .hero { min-height: 70vh; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">CS<span>2</span> // HUB</div>
+    <ul>
+      <li><a class="nav-link" href="#about">Об игре</a></li>
+      <li><a class="nav-link" href="#modes">Режимы</a></li>
+      <li><a class="nav-link" href="#maps">Карты</a></li>
+      <li><a class="nav-link" href="#tips">Советы</a></li>
+      <li><a class="nav-link" href="#specs">ПК</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-content">
+    <h1>Counter-Strike 2</h1>
+    <p>Легендарный шутер вернулся на новом движке Source 2. Точнее тайминги, честнее экономика, красивее дымы. Готов к пушу?</p>
+    <a class="btn btn-primary" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">Играть в Steam</a>
+    <a class="btn btn-ghost" href="#about">Узнать больше</a>
+  </div>
+</header>
+
+<section id="about">
+  <span class="tagline">Что изменилось</span>
+  <h2>Источник нового поколения</h2>
+  <p class="section-sub">CS2 — это не «патчик», а перенос любимого шутера на движок Source 2. Ключевые изменения:</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">💨</div>
+      <h3>Объёмные дымы</h3>
+      <p>Дым теперь реагирует на выстрелы, гранаты и свет: можно простреливать коридоры и выталкивать его из точки.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>128-тик физика</h3>
+      <p>Движок считает физику на подтиках: стрельба, движения и тайминги стали предсказуемее и точнее.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗺️</div>
+      <h3>Пересмотр карт</h3>
+      <p>Классические карты переработаны: чистые небоскрибы, обновлённое освещение и подправленная геометрия.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Прозрачный рейтинг</h3>
+      <p>Сезонный рейтинг-мод, честная калибровка и понятное ММР вместо загадочного звёздного рейтинга.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <span class="tagline">Режимы игры</span>
+  <h2>Выбери свой формат</h2>
+  <p class="section-sub">От казуального матча до серьёзного соревновательного пуша.</p>
+  <div class="modes-grid">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>Соревновательный</h3>
+      <p>5 на 5, MR12 до 13 побед. Основной рейтинг-мод: сапремсы, ножи и промо-сезоны ждут.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>Премьер</h3>
+      <p>Крупнейший рейтинг с матчмейкингом по CS-рейтингу и запретом прокси — читаешь себя в топ?</p>
+    </div>
+    <div class="card">
+      <div class="icon">💥</div>
+      <h3>Быстрый бой</h3>
+      <p>Короткий формат 5 на 5 на MR10 для тех, у кого есть 25 минут и жажда победы.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔪</div>
+      <h3>Арена и напарники</h3>
+      <p>2 на 2 на компактных картах и тренировочный режим для отработки пушей и раскладов.</p>
+    </div>
+  </div>
+</section>
+
+<section id="maps">
+  <span class="tagline">Карты</span>
+  <h2>Активная карта-пул</h2>
+  <p class="section-sub">Семь карт активного пула сорс-мапел — база для любого толк-спикера:</p>
+  <div class="map-list">
+    <div class="map-item"><b>Dust II</b> <span class="badge">Классика</span></div>
+    <div class="map-item"><b>Mirage</b> <span class="badge">Классика</span></div>
+    <div class="map-item"><b>Inferno</b> <span class="badge">Классика</span></div>
+    <div class="map-item"><b>Ancient</b> <span class="badge">Активная</span></div>
+    <div class="map-item"><b>Anubis</b> <span class="badge">Активная</span></div>
+    <div class="map-item"><b>Nuke</b> <span class="badge">Активная</span></div>
+    <div class="map-item"><b>Train</b> <span class="badge">Обновлена</span></div>
+  </div>
+</section>
+
+<section id="tips" class="tips">
+  <span class="tagline">Советы новичку</span>
+  <h2>С чего начать</h2>
+  <p class="section-sub">Пять простых правил, которые поднимут твой винрейт быстрее, чем покупка ножа.</p>
+  <ol>
+    <li><b>Настрой прицел.</b> Меньший статичный кроссгейр + включи размер по вкусу в консоли и Practice-режиме.</li>
+    <li><b>Учись отдаче.</b> Открой тренировочную карту типа aim_botz или Yprac и выучите спреи АК и М4 до автоматизма.</li>
+    <li><b>Играй на экономику.</b> Не форс-бай без причины. Согласованный экмек лучше разрозненного пуша.</li>
+    <li><b>Общайся.</b> Короткие и полезные коллы важнее криков. Слушай миникарту и позицию тиммейтов.</li>
+    <li><b>Смотри демки.</b> После проигранного матча открой свою запись и найди повторяющиеся ошибки — это fastest прогресс.</li>
+  </ol>
+</section>
+
+<section id="specs">
+  <span class="tagline">Системные требования</span>
+  <h2>Потянет твой ПК?</h2>
+  <div class="specs">
+    <div class="spec-card">
+      <h3>Минимальные</h3>
+      <ul>
+        <li>ОС: Windows 10 (64 бит)</li>
+        <li>Процессор: 4 потока, ~2.5 ГГц</li>
+        <li>8 ГБ ОЗУ</li>
+        <li>Видеокарта с поддержкой Shader Model 5.0</li>
+        <li>~85 ГБ на диске</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <h3>Рекомендуемые</h3>
+      <ul>
+        <li>ОС: Windows 10/11 (64 бит)</li>
+        <li>Процессор: 6–8 ядер, 3.5+ ГГц</li>
+        <li>16 ГБ ОЗУ</li>
+        <li>Видеокарта уровня GTX 1660 / RX 580 и выше</li>
+        <li>SSD для быстрых загрузок</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2>Готов сделать первый шот?</h2>
+    <p class="section-sub" style="margin: 12px auto 28px;">CS2 бесплатна в Steam — скачай, собери тиммейтов и в бой.</p>
+    <a class="btn btn-primary" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">Скачать CS2 в Steam</a>
+  </div>
+</section>
+
+<footer>
+  Фанатский сайт о Counter-Strike 2. Не аффилирован с Valve. Counter-Strike — товарный знак Valve Corporation.
+</footer>
+
+</body>
+</html>
